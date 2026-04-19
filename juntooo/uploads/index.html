@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Junto - One Notification, Countless Memories</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="apple-touch-icon" href="images/favicon-180.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* NAV */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 48px;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(12px);
+            z-index: 100;
+        }
+        .logo {
+            display: flex; align-items: center; gap: 12px;
+            text-decoration: none; color: #fff;
+        }
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px; font-weight: 700;
+        }
+        .logo-icon { width: 40px; height: 40px; }
+        .nav-links { display: flex; gap: 24px; align-items: center; }
+        .nav-link {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+        .nav-link:hover { color: #fff; }
+        .nav-btn {
+            padding: 10px 28px;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 30px;
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            text-decoration: none;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+        .nav-btn:hover { background: rgba(255,255,255,0.2); }
+
+        /* HERO */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: flex-end;
+            text-align: center;
+            overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute; inset: 0;
+            background: url('images/hero-bg.jpg') center center / cover no-repeat;
+        }
+        .hero-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.6) 85%, rgba(0,0,0,1) 100%);
+        }
+        .hero-tagline {
+            position: relative; z-index: 2;
+            font-size: clamp(36px, 6vw, 72px);
+            font-weight: 300;
+            letter-spacing: -1px;
+            line-height: 1.15;
+            max-width: 900px;
+            padding: 0 24px 80px;
+        }
+
+        /* SECTIONS */
+        section { padding: 100px 48px; }
+        @media (max-width: 768px) { section { padding: 60px 24px; } }
+
+        /* VALUE PROP */
+        .value-prop {
+            max-width: 1200px; margin: 0 auto;
+            font-size: clamp(28px, 4vw, 52px);
+            font-weight: 400;
+            line-height: 1.3;
+        }
+        .highlight-yellow { color: #e8a838; }
+        .highlight-blue { color: #4a9eff; }
+        .highlight-orange { color: #e8913a; }
+
+        /* FEATURE SECTIONS */
+        .feature-row {
+            display: flex; align-items: center; gap: 60px;
+            max-width: 1200px; margin: 0 auto;
+        }
+        .feature-row.reverse { flex-direction: row-reverse; }
+        .feature-text { flex: 1; }
+        .feature-visual { flex: 1; display: flex; justify-content: center; }
+        .feature-title {
+            font-size: clamp(32px, 4vw, 56px);
+            font-weight: 400;
+            line-height: 1.2;
+            margin-bottom: 28px;
+        }
+        .feature-desc {
+            font-size: clamp(18px, 2.5vw, 28px);
+            font-weight: 300;
+            line-height: 1.5;
+            color: rgba(255,255,255,0.9);
+        }
+
+        /* Two phones image */
+        .phones-img {
+            max-width: 500px;
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        /* PHONE MOCKUP (for remaining CSS sections) */
+        .phone-mockup {
+            width: 260px; height: 520px;
+            background: linear-gradient(145deg, #1a1a2e, #0a0a1a);
+            border-radius: 36px;
+            border: 2px solid rgba(255,255,255,0.15);
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .phone-screen {
+            width: 240px; height: 500px;
+            border-radius: 28px;
+            overflow: hidden;
+        }
+        .three-phones { display: flex; gap: 16px; align-items: center; }
+        .three-phones .phone-mockup { width: 200px; height: 400px; }
+        .three-phones .phone-mockup:nth-child(2) { transform: translateY(-20px); }
+        .three-phones .phone-screen { width: 180px; height: 380px; }
+
+        .screen-circles {
+            background: #111; width: 100%; height: 100%;
+            display: flex; flex-direction: column; align-items: center;
+            padding: 40px 16px 16px;
+        }
+        .screen-circles h3 { font-size: 16px; margin-bottom: 20px; }
+        .circle-group {
+            width: 56px; height: 56px; border-radius: 50%;
+            border: 2px solid #e8913a;
+            display: flex; align-items: center; justify-content: center;
+            margin: 8px;
+        }
+        .circle-group svg { width: 24px; height: 24px; fill: #fff; }
+
+        .screen-map {
+            background: linear-gradient(135deg, #2a3a5c, #1a2a4c);
+            width: 100%; height: 100%;
+            position: relative;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .map-overlay {
+            position: absolute; inset: 0;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cpath d='M0 200 Q100 150 200 200 T400 200' stroke='%23ffffff15' fill='none' stroke-width='1'/%3E%3Cpath d='M200 0 Q150 100 200 200 T200 400' stroke='%23ffffff15' fill='none' stroke-width='1'/%3E%3C/svg%3E");
+        }
+        .map-pin {
+            width: 36px; height: 36px; border-radius: 50%;
+            border: 2px solid #4a9eff;
+            position: absolute;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .map-pin.active { border-color: #4caf50; }
+
+        .screen-highlights {
+            background: linear-gradient(180deg, #e87c3a 0%, #d4612a 50%, #111 50%);
+            width: 100%; height: 100%;
+            display: flex; flex-direction: column;
+            align-items: center; padding: 40px 16px;
+        }
+        .highlights-month {
+            font-size: 10px; color: #ffd700;
+            text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;
+        }
+
+        /* Tagline pair */
+        .tagline-pair {
+            display: flex; justify-content: space-around;
+            max-width: 1200px; margin: 0 auto;
+            text-align: center;
+        }
+        .tagline-pair h2 {
+            font-size: clamp(28px, 4vw, 56px);
+            font-weight: 300;
+        }
+
+        /* Light section */
+        .section-light { background: #f5f5f5; color: #000; }
+
+        /* ========== WAITLIST FORM ========== */
+        .waitlist-section {
+            background: #fff; color: #000;
+            padding: 80px 24px;
+        }
+        .waitlist-container {
+            max-width: 640px; margin: 0 auto;
+            text-align: center;
+        }
+        .waitlist-container h2 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 700; margin-bottom: 8px; color: #000;
+        }
+        .waitlist-container .subtitle {
+            color: #888; font-size: 16px; margin-bottom: 40px;
+        }
+        .form-group {
+            margin-bottom: 24px; text-align: left;
+        }
+        .form-group label {
+            display: block; font-weight: 700; font-size: 15px;
+            margin-bottom: 8px; color: #000;
+        }
+        .form-group label .req { color: #000; }
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group select {
+            width: 100%; padding: 14px 18px;
+            border: 1px solid #e0e0e0; border-radius: 12px;
+            font-size: 16px; font-family: inherit;
+            background: #f8f8f8; color: #000;
+            outline: none; transition: border-color 0.3s;
+        }
+        .form-group input:focus, .form-group select:focus {
+            border-color: #e8913a;
+        }
+        .form-group input::placeholder { color: #aaa; }
+        .form-row {
+            display: flex; gap: 16px;
+        }
+        .form-row .form-group { flex: 1; }
+        .device-options {
+            display: flex; gap: 24px; margin-top: 4px;
+        }
+        .device-options label {
+            display: flex; align-items: center; gap: 8px;
+            font-weight: 400; cursor: pointer;
+        }
+        .device-options input[type="radio"] {
+            accent-color: #e8913a;
+        }
+        .consent-row {
+            display: flex; align-items: flex-start; gap: 10px;
+            margin: 28px 0 24px; text-align: left;
+        }
+        .consent-row input[type="checkbox"] {
+            margin-top: 3px; accent-color: #e8913a;
+        }
+        .consent-row label {
+            font-size: 14px; color: #555; font-weight: 400;
+        }
+        .consent-row a { color: #000; text-decoration: underline; }
+        .btn-submit {
+            width: 100%; padding: 18px;
+            background: #000; color: #fff;
+            border: none; border-radius: 12px;
+            font-size: 18px; font-weight: 700;
+            cursor: pointer; font-family: inherit;
+            transition: background 0.3s;
+        }
+        .btn-submit:hover { background: #222; }
+        .btn-submit:disabled { background: #999; cursor: not-allowed; }
+        .form-success {
+            display: none; text-align: center;
+            padding: 40px 0;
+        }
+        .form-success h3 {
+            font-size: 28px; color: #000; margin-bottom: 12px;
+        }
+        .form-success p { color: #666; font-size: 16px; }
+
+        /* ========== COMPLAINTS FORM ========== */
+        .complaints-section {
+            background: #f5f5f5; color: #000;
+            padding: 80px 24px;
+        }
+        .complaints-container {
+            max-width: 1000px; margin: 0 auto;
+            display: flex; gap: 60px; align-items: flex-start;
+        }
+        .complaints-info { flex: 1; }
+        .complaints-info h2 {
+            font-size: clamp(28px, 4vw, 42px);
+            font-weight: 700; color: #000; margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        .complaints-info p {
+            color: #555; font-size: 16px; line-height: 1.6;
+            margin-bottom: 24px;
+        }
+        .emergency-box {
+            background: #fff9e6; border: 1.5px solid #f5d060;
+            border-radius: 12px; padding: 20px;
+        }
+        .emergency-box strong { color: #c0392b; }
+        .emergency-box span { color: #666; font-size: 14px; }
+        .complaints-form-box {
+            flex: 1;
+            background: #fff;
+            border-radius: 16px;
+            padding: 32px;
+        }
+        .complaints-form-box .form-group label {
+            font-weight: 700; font-size: 14px; color: #000;
+        }
+        .complaints-form-box textarea {
+            width: 100%; padding: 14px 18px;
+            border: 1px solid #e0e0e0; border-radius: 12px;
+            font-size: 16px; font-family: inherit;
+            background: #f8f8f8; color: #000;
+            outline: none; min-height: 120px;
+            resize: vertical; transition: border-color 0.3s;
+        }
+        .complaints-form-box textarea:focus { border-color: #e8913a; }
+        .complaints-form-box textarea::placeholder { color: #aaa; }
+        .btn-submit-complaint {
+            width: 100%; padding: 16px;
+            background: #000; color: #fff;
+            border: none; border-radius: 12px;
+            font-size: 16px; font-weight: 700;
+            cursor: pointer; font-family: inherit;
+            margin-top: 8px; transition: background 0.3s;
+        }
+        .btn-submit-complaint:hover { background: #222; }
+
+        /* MISSION / VIDEO */
+        .video-placeholder {
+            width: 100%; max-width: 560px;
+            aspect-ratio: 16/9;
+            background: linear-gradient(135deg, #2a3a5c, #1a2a4c);
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            position: relative; overflow: hidden;
+        }
+        .play-btn {
+            width: 64px; height: 64px;
+            background: rgba(0,0,0,0.6); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .play-btn svg { width: 28px; height: 28px; fill: #fff; margin-left: 4px; }
+
+        /* FAQ */
+        .faq-section { max-width: 800px; margin: 0 auto; }
+        .faq-section h2 {
+            font-size: clamp(32px, 5vw, 56px);
+            font-weight: 400; margin-bottom: 48px;
+        }
+        .faq-item { margin-bottom: 36px; }
+        .faq-question {
+            font-size: 18px; color: rgba(255,255,255,0.5);
+            margin-bottom: 12px; cursor: pointer; transition: color 0.3s;
+        }
+        .faq-question:hover { color: rgba(255,255,255,0.8); }
+        .faq-answer {
+            font-size: 16px; line-height: 1.7;
+            color: rgba(255,255,255,0.85);
+        }
+
+        /* FOOTER */
+        footer {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 40px 48px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            flex-wrap: wrap; gap: 20px;
+        }
+        .footer-brand {
+            font-family: 'Playfair Display', serif; font-size: 20px;
+        }
+        .footer-social { display: flex; gap: 20px; }
+        .footer-social a {
+            color: #fff; text-decoration: none; transition: opacity 0.3s;
+        }
+        .footer-social a:hover { opacity: 0.7; }
+        .footer-social svg { width: 24px; height: 24px; }
+        .footer-contact a {
+            color: rgba(255,255,255,0.6); text-decoration: none; font-size: 14px;
+        }
+        .footer-contact a:hover { color: #fff; }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            nav { padding: 16px 24px; }
+            .logo-text { font-size: 24px; }
+            .feature-row, .feature-row.reverse { flex-direction: column; gap: 40px; }
+            .tagline-pair { flex-direction: column; gap: 20px; }
+            .three-phones .phone-mockup { width: 140px; height: 280px; }
+            .three-phones .phone-screen { width: 124px; height: 264px; }
+            .complaints-container { flex-direction: column; }
+            .form-row { flex-direction: column; gap: 0; }
+            footer { flex-direction: column; text-align: center; }
+            .nav-links { gap: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+    <a href="index.html" class="logo">
+        <img src="images/logo.svg" alt="Junto" class="logo-icon">
+        <span class="logo-text">Junto</span>
+    </a>
+    <div class="nav-links">
+        <a href="#waitlist" class="nav-link">Waitlist</a>
+        <a href="#report" class="nav-link">Report</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <h1 class="hero-tagline">One Notification, Countless Memories.</h1>
+</section>
+
+<!-- VALUE PROP -->
+<section>
+    <div class="value-prop">
+        Junto helps you <span class="highlight-yellow">seize</span> the opportunity to meet <span class="highlight-yellow">friends</span> nearby.<br>
+        You're always <span class="highlight-blue">one</span> notification away from a great time.
+    </div>
+</section>
+
+<!-- READY TO KEEP IT SPONTANEOUS -->
+<section class="section-light">
+    <div class="feature-row">
+        <div class="feature-visual">
+            <img src="images/two-phones.png" alt="Junto app on phones" class="phones-img">
+        </div>
+        <div class="feature-text" style="color:#000;">
+            <h2 class="feature-title" style="color:#000;">Ready to Keep It Spontaneous?</h2>
+            <p class="feature-desc" style="color:rgba(0,0,0,0.85);">
+                Get notified when <span class="highlight-orange">friends</span> are just a walk away, so you can grab a coffee, hit the gym, or enjoy an evening out <span class="highlight-orange">together</span>&mdash;no planning, no hassle.
+            </p>
+            <p class="feature-desc" style="color:rgba(0,0,0,0.85); margin-top: 16px;">
+                Just real-life connections.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- YOUR CIRCLES YOUR RULES -->
+<section>
+    <div class="feature-row">
+        <div class="feature-text">
+            <h2 class="feature-title">Your Circles,<br>Your Rules.</h2>
+            <p class="feature-desc">
+                Create custom circles for different groups of friends and set <span class="highlight-yellow">personalized</span> notifications based on what you want.
+            </p>
+            <p class="feature-desc" style="margin-top:20px;">
+                Whether it's your gym buddy or your favorite crew for happy hour, <span class="highlight-blue">choose</span> to get notified based on interests or when they're at specific venues you love.
+            </p>
+        </div>
+        <div class="feature-visual">
+            <div class="three-phones">
+                <div class="phone-mockup">
+                    <div class="phone-screen">
+                        <div class="screen-circles">
+                            <h3>Circles</h3>
+                            <div style="display:flex; gap:8px; margin: 12px 0;">
+                                <div class="circle-group">
+                                    <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                                </div>
+                                <div class="circle-group">
+                                    <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                </div>
+                                <div class="circle-group" style="border-color:#fff;">
+                                    <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58z"/></svg>
+                                </div>
+                            </div>
+                            <p style="font-size:11px; color:#aaa; margin-top:8px;">Add friends</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="phone-mockup">
+                    <div class="phone-screen">
+                        <div class="screen-circles">
+                            <h3>Circles</h3>
+                            <div style="display:flex;gap:8px;margin:12px 0;">
+                                <div class="circle-group" style="width:48px;height:48px;">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="12" r="5"/></svg>
+                                </div>
+                            </div>
+                            <p style="font-size:11px; color:#aaa; margin-top:8px;">Add spots</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="phone-mockup">
+                    <div class="phone-screen">
+                        <div class="screen-circles">
+                            <h3>Circles</h3>
+                            <div style="display:flex;gap:8px;margin:12px 0;">
+                                <div class="circle-group" style="border-color:#fff;">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58z"/></svg>
+                                </div>
+                            </div>
+                            <p style="font-size:11px; color:#aaa; margin-top:8px;">Settings</p>
+                            <div style="margin-top:12px;width:100%;">
+                                <p style="font-size:10px;color:#aaa;">Notifications</p>
+                                <div style="height:4px;background:#333;border-radius:2px;margin-top:6px;">
+                                    <div style="height:4px;width:40%;background:#e8913a;border-radius:2px;"></div>
+                                </div>
+                                <p style="font-size:9px;color:#aaa;margin-top:4px;text-align:right;">2 km</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MEET YOUR FRIENDS / LIVE THE MOMENT -->
+<section>
+    <div class="tagline-pair">
+        <h2>Meet your friends.</h2>
+        <h2>Live the moment.</h2>
+    </div>
+</section>
+
+<!-- MEET UP FREELY -->
+<section class="section-light">
+    <div class="feature-row">
+        <div class="feature-visual">
+            <div class="phone-mockup" style="width:300px; height:600px;">
+                <div class="phone-screen" style="width:280px; height:580px;">
+                    <div class="screen-map">
+                        <div class="map-overlay"></div>
+                        <div style="position:absolute;top:20px;left:50%;transform:translateX(-50%);z-index:2;">
+                            <div style="background:rgba(0,0,0,0.7);padding:6px 16px;border-radius:20px;display:flex;align-items:center;gap:8px;">
+                                <span style="font-family:'Playfair Display',serif;font-size:16px;">Junto</span>
+                                <span style="background:#4caf50;width:8px;height:8px;border-radius:50%;display:inline-block;"></span>
+                                <span style="font-size:11px;color:#4caf50;">Active</span>
+                            </div>
+                        </div>
+                        <div class="map-pin active" style="top:35%;left:30%;">
+                            <div style="width:28px;height:28px;border-radius:50%;background:#e8913a;"></div>
+                        </div>
+                        <div class="map-pin" style="top:50%;left:55%;">
+                            <div style="width:28px;height:28px;border-radius:50%;background:#4a9eff;"></div>
+                        </div>
+                        <div class="map-pin active" style="top:65%;left:40%;">
+                            <div style="width:28px;height:28px;border-radius:50%;background:#e8913a;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="feature-text" style="color:#000;">
+            <h2 class="feature-title" style="color:#000;">Meet Up Freely,<br>Share Selectively.</h2>
+            <p class="feature-desc" style="color:rgba(0,0,0,0.85);">
+                Your location is shared only when it matters. We notify friends when you're at a venue, <span class="highlight-yellow">ready</span> to meet up.
+            </p>
+            <p class="feature-desc" style="color:rgba(0,0,0,0.85); margin-top:20px;">
+                You're in control&mdash;no constant tracking, no unwanted sharing. Your <span class="highlight-orange">privacy</span> is as important to us as your spontaneous meet-ups.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- RELIVE YOUR ADVENTURES -->
+<section>
+    <div class="feature-row reverse">
+        <div class="feature-visual">
+            <div class="phone-mockup" style="width:300px; height:600px; border-radius:36px;">
+                <div class="phone-screen" style="width:280px; height:580px;">
+                    <div class="screen-highlights">
+                        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;width:100%;justify-content:center;">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+                            <span style="font-size:16px;font-weight:500;">Highlights</span>
+                        </div>
+                        <div class="highlights-month">YOUR HIGHLIGHTS OF OCTOBER</div>
+                        <p style="font-size:12px; color:#e8913a; margin-bottom:8px;">Your partners in crime</p>
+                        <div style="display:flex; gap:12px; margin-bottom:16px;">
+                            <div style="text-align:center;">
+                                <div style="width:40px;height:40px;border-radius:50%;background:#666;"></div>
+                                <span style="font-size:9px;margin-top:4px;display:block;">Alexandre</span>
+                            </div>
+                            <div style="text-align:center;">
+                                <div style="width:40px;height:40px;border-radius:50%;background:#888;"></div>
+                                <span style="font-size:9px;margin-top:4px;display:block;">Lucie</span>
+                            </div>
+                        </div>
+                        <p style="font-size:12px; color:#e8913a; margin-top:16px;">Where you've been the most</p>
+                        <div style="display:flex;gap:8px;margin-top:8px;">
+                            <div style="width:50px;height:50px;background:#333;border-radius:8px;"></div>
+                            <div style="width:50px;height:50px;background:#444;border-radius:8px;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="feature-text">
+            <h2 class="feature-title">Relive Your Adventures!</h2>
+            <p class="feature-desc">
+                See a snapshot of your social life! Look back on your favorite <span class="highlight-orange">moments</span>; check out where you've been, who you've hung out with, and enjoy fun highlights like your go-to spots.
+            </p>
+            <p class="feature-desc" style="margin-top:20px;">
+                It's all about celebrating the <span class="highlight-orange">connections</span> you make along the way!
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- BE PRESENT / CATCH UP -->
+<section>
+    <div class="tagline-pair">
+        <h2>Be present, not online.</h2>
+        <h2>Catch up in real life.</h2>
+    </div>
+</section>
+
+<!-- ========== WAITLIST FORM ========== -->
+<section class="waitlist-section" id="waitlist">
+    <div class="waitlist-container">
+        <h2>Join the waiting list</h2>
+        <p class="subtitle">We're rolling out first at universities in Brussels.</p>
+
+        <form id="waitlistForm" onsubmit="submitWaitlist(event)">
+            <div class="form-group">
+                <label>Full name <span class="req">*</span></label>
+                <input type="text" name="fullName" placeholder="Alex Example" required>
+            </div>
+            <div class="form-group">
+                <label>Email <span class="req">*</span></label>
+                <input type="email" name="email" placeholder="you@university.be" required>
+            </div>
+            <div class="form-group">
+                <label>Device <span class="req">*</span></label>
+                <div class="device-options">
+                    <label><input type="radio" name="device" value="iOS" required> &#63743; iOS</label>
+                    <label><input type="radio" name="device" value="Android"> &#129302; Android</label>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>University</label>
+                    <select name="university">
+                        <option value="">Select...</option>
+                        <option>ULB</option>
+                        <option>VUB</option>
+                        <option>UCLouvain</option>
+                        <option>KU Leuven</option>
+                        <option>UGent</option>
+                        <option>ICHEC</option>
+                        <option>IHECS</option>
+                        <option>Solvay</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>City</label>
+                    <select name="city">
+                        <option value="">Select...</option>
+                        <option>Brussels</option>
+                        <option>Leuven</option>
+                        <option>Ghent</option>
+                        <option>Antwerp</option>
+                        <option>Louvain-la-Neuve</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+            </div>
+            <div class="consent-row">
+                <input type="checkbox" id="consent" required>
+                <label for="consent">I consent to the processing of my data. See our <a href="#">Privacy Policy</a>.</label>
+            </div>
+            <button type="submit" class="btn-submit">Join the waiting list</button>
+        </form>
+
+        <div class="form-success" id="waitlistSuccess">
+            <h3>You're on the list! &#127881;</h3>
+            <p>We'll notify you when Junto launches in your area.</p>
+        </div>
+    </div>
+</section>
+
+<!-- MISSION -->
+<section>
+    <div class="feature-row">
+        <div class="feature-text">
+            <p class="feature-desc">
+                Junto helps you spend less time in group chats and <span class="highlight-orange">more time</span> making real memories with friends.
+            </p>
+            <p class="feature-desc" style="margin-top:24px;">
+                By sending quick notifications when friends are nearby, Junto brings authentic connections back to life&mdash;encouraging you to live in the moment and meet up in real life, just like <span class="highlight-orange">friendship</span> should be.
+            </p>
+        </div>
+        <div class="feature-visual">
+            <div class="video-placeholder">
+                <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 60% 50%, rgba(180,140,220,0.3), rgba(30,60,90,0.3));"></div>
+                <div class="play-btn">
+                    <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+    <div class="faq-section">
+        <h2>FAQs</h2>
+        <div class="faq-item">
+            <p class="faq-question">How does Junto notify me when friends are nearby?</p>
+            <p class="faq-answer">Junto sends you a simple notification when friends in your selected groups are close to your current location. It's not about live tracking; it's about helping you catch spontaneous opportunities to meet up.</p>
+        </div>
+        <div class="faq-item">
+            <p class="faq-question">Does Junto track my live location all the time?</p>
+            <p class="faq-answer">No, Junto does not track your live location. We prioritize your privacy. The app only uses location data to send notifications when you're near your friends, and we don't store or share any real-time location information.</p>
+        </div>
+        <div class="faq-item">
+            <p class="faq-question">Can I choose who gets notified when I'm nearby?</p>
+            <p class="faq-answer">Absolutely! You can create different groups within the app and set specific preferences for each group. You control who sees your status and when they get notified.</p>
+        </div>
+        <div class="faq-item">
+            <p class="faq-question">How do I know which friends are interested in meeting up?</p>
+            <p class="faq-answer">Friends who are interested in spontaneous meet-ups can set their availability on Junto. If they're up for a hangout and nearby, you'll get a notification.</p>
+        </div>
+        <div class="faq-item">
+            <p class="faq-question">What if I don't want to receive notifications all the time?</p>
+            <p class="faq-answer">You're in control of your notifications. You can turn them off or set specific times when you want to receive updates. We understand that sometimes you just need a little quiet time!</p>
+        </div>
+    </div>
+</section>
+
+<!-- ========== COMPLAINTS FORM ========== -->
+<section class="complaints-section" id="report">
+    <div class="complaints-container">
+        <div class="complaints-info">
+            <h2>Complaints &amp; Safety reports</h2>
+            <p>Tell us if something's wrong: bugs, privacy concerns, harassment, venue issues, or anything else. For emergencies or danger, contact local authorities first.</p>
+            <div class="emergency-box">
+                <strong>Immediate danger?</strong> <span>Call local emergency services. We can't provide emergency assistance through this form.</span>
+            </div>
+        </div>
+        <div class="complaints-form-box">
+            <form id="complaintForm" onsubmit="submitComplaint(event)">
+                <div class="form-group">
+                    <label>Category <span class="req">*</span></label>
+                    <select name="category" required>
+                        <option value="">Select...</option>
+                        <option>Bug Report</option>
+                        <option>Privacy Concern</option>
+                        <option>Harassment</option>
+                        <option>Venue Issue</option>
+                        <option>Safety Concern</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Subject <span class="req">*</span></label>
+                    <input type="text" name="subject" placeholder="Short summary" required>
+                </div>
+                <div class="form-group">
+                    <label>Details <span class="req">*</span></label>
+                    <textarea name="details" placeholder="Describe what happened, where, and when..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Your email (optional)</label>
+                    <input type="email" name="complaintEmail" placeholder="For follow-up only">
+                </div>
+                <div class="form-group">
+                    <label style="color:#999;">Attachment (Not available in Alpha)</label>
+                    <input type="text" name="attachment" placeholder="Paste a link to image/video if needed" style="color:#999;">
+                </div>
+                <button type="submit" class="btn-submit-complaint">Submit report</button>
+            </form>
+            <div class="form-success" id="complaintSuccess">
+                <h3>Report received</h3>
+                <p>We'll review your submission and follow up if needed.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <span class="footer-brand">Junto</span>
+    <div class="footer-social">
+        <a href="https://instagram.com/juntosocials" target="_blank" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </a>
+        <a href="https://linkedin.com/company/juntosocials" target="_blank" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
+    </div>
+    <div class="footer-contact">
+        <a href="mailto:contact@juntosocials.com">contact@juntosocials.com</a>
+    </div>
+</footer>
+
+<script>
+// ========== GOOGLE SHEETS INTEGRATION ==========
+// INSTRUCTIONS: Replace these URLs with your Google Apps Script Web App URLs
+// See the README for setup instructions
+const WAITLIST_SHEET_URL = 'YOUR_WAITLIST_SCRIPT_URL';
+const COMPLAINT_SHEET_URL = 'YOUR_COMPLAINT_SCRIPT_URL';
+
+function submitWaitlist(e) {
+    e.preventDefault();
+    const form = e.target;
+    const btn = form.querySelector('.btn-submit');
+    btn.disabled = true;
+    btn.textContent = 'Submitting...';
+
+    const data = {
+        fullName: form.fullName.value,
+        email: form.email.value,
+        device: form.device.value,
+        university: form.university.value,
+        city: form.city.value,
+        timestamp: new Date().toISOString()
+    };
+
+    fetch(WAITLIST_SHEET_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+    }).then(() => {
+        form.style.display = 'none';
+        document.getElementById('waitlistSuccess').style.display = 'block';
+    }).catch(() => {
+        form.style.display = 'none';
+        document.getElementById('waitlistSuccess').style.display = 'block';
+    });
+}
+
+function submitComplaint(e) {
+    e.preventDefault();
+    const form = e.target;
+    const btn = form.querySelector('.btn-submit-complaint');
+    btn.disabled = true;
+    btn.textContent = 'Submitting...';
+
+    const data = {
+        category: form.category.value,
+        subject: form.subject.value,
+        details: form.details.value,
+        email: form.complaintEmail.value,
+        attachment: form.attachment.value,
+        timestamp: new Date().toISOString()
+    };
+
+    fetch(COMPLAINT_SHEET_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+    }).then(() => {
+        form.style.display = 'none';
+        document.getElementById('complaintSuccess').style.display = 'block';
+    }).catch(() => {
+        form.style.display = 'none';
+        document.getElementById('complaintSuccess').style.display = 'block';
+    });
+}
+</script>
+
+</body>
+</html>
